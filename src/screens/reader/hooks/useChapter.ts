@@ -33,6 +33,7 @@ import { getString } from '@strings/translations';
 import NativeVolumeButtonListener from '@specs/NativeVolumeButtonListener';
 import NativeFile from '@specs/NativeFile';
 import { useNovelContext } from '@screens/novel/NovelContext';
+import { translateHtmlContent } from '@services/translation/translationService';
 
 const emmiter = new NativeEventEmitter(NativeVolumeButtonListener);
 
@@ -55,7 +56,7 @@ export default function useChapter(
   const [[nextChapter, prevChapter], setAdjacentChapter] = useState<
     ChapterInfo[] | undefined[]
   >([]);
-  const { autoScroll, autoScrollInterval, autoScrollOffset, useVolumeButtons, volumeButtonsOffset } =
+  const { autoScroll, autoScrollInterval, autoScrollOffset, useVolumeButtons, volumeButtonsOffset, autoTranslate, translationLanguage } =
     useChapterGeneralSettings();
   const { incognitoMode } = useLibrarySettings();
   const [error, setError] = useState<string>();
@@ -132,14 +133,18 @@ export default function useChapter(
           chapterTextCache.set(chap.id, text);
         }
         setChapter(chap);
-        setChapterText(
-          sanitizeChapterText(
-            novel.pluginId,
-            novel.name,
-            chap.name,
-            awaitedText,
-          ),
+        let processedText = sanitizeChapterText(
+          novel.pluginId,
+          novel.name,
+          chap.name,
+          awaitedText,
         );
+
+        if (autoTranslate) {
+          processedText = await translateHtmlContent(processedText, translationLanguage.split('-')[0]);
+        }
+
+        setChapterText(processedText);
         setAdjacentChapter([nextChap!, prevChap!]);
       } catch (e: any) {
         setError(e.message);

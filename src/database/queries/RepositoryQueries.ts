@@ -10,11 +10,11 @@ export const isRepoUrlDuplicated = (repoUrl: string) =>
     repoUrl,
   )?.isDuplicated || 0) > 0;
 
-export const createRepository = (repoUrl: string) =>
-  db.runSync('INSERT INTO Repository (url) VALUES (?)', repoUrl);
+export const createRepository = (repoUrl: string, name?: string) =>
+  db.runSync('INSERT INTO Repository (url, name) VALUES (?, ?)', repoUrl, name);
 
 export const deleteRepositoryById = (id: number) =>
   db.runSync('DELETE FROM Repository WHERE id = ?', id);
 
-export const updateRepository = (id: number, url: string) =>
-  db.runSync('UPDATE Repository SET url = ? WHERE id = ?', url, id);
+export const updateRepository = (id: number, url: string, name?: string) =>
+  db.runSync('UPDATE Repository SET url = ?, name = ? WHERE id = ?', url, name, id);

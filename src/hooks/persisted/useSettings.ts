@@ -89,6 +89,8 @@ export interface ChapterGeneralSettings {
   bionicReading: boolean;
   tapToScroll: boolean;
   TTSEnable: boolean;
+  autoTranslate: boolean;
+  translationLanguage: string;
 }
 
 export interface ReaderTheme {
@@ -185,6 +187,8 @@ export const initialChapterGeneralSettings: ChapterGeneralSettings = {
   bionicReading: false,
   tapToScroll: false,
   TTSEnable: true,
+  autoTranslate: false,
+  translationLanguage: 'pt-BR',
 };
 
 export const initialChapterReaderSettings: ChapterReaderSettings = {

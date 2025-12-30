@@ -13,7 +13,7 @@ interface AddRepositoryModalProps {
   repository?: Repository;
   visible: boolean;
   closeModal: () => void;
-  upsertRepository: (repositoryUrl: string, repository?: Repository) => void;
+  upsertRepository: (repositoryUrl: string, name?: string, repository?: Repository) => void;
 }
 
 const AddRepositoryModal: React.FC<AddRepositoryModalProps> = ({
@@ -24,6 +24,7 @@ const AddRepositoryModal: React.FC<AddRepositoryModalProps> = ({
 }) => {
   const theme = useTheme();
   const [repositoryUrl, setRepositoryUrl] = useState(repository?.url || '');
+  const [repositoryName, setRepositoryName] = useState(repository?.name || '');
 
   return (
     <Portal>
@@ -33,6 +34,15 @@ const AddRepositoryModal: React.FC<AddRepositoryModalProps> = ({
         </Text>
         <TextInput
           autoFocus
+          defaultValue={repositoryName}
+          placeholder={'Repo Name (Optional)'}
+          onChangeText={setRepositoryName}
+          mode="outlined"
+          style={{ marginBottom: 12 }}
+          underlineColor={theme.outline}
+          theme={{ colors: { ...theme } }}
+        />
+        <TextInput
           defaultValue={repositoryUrl}
           placeholder={'Repo URL'}
           onChangeText={setRepositoryUrl}
@@ -44,7 +54,7 @@ const AddRepositoryModal: React.FC<AddRepositoryModalProps> = ({
           <Button
             title={getString(repository ? 'common.ok' : 'common.add')}
             onPress={() => {
-              upsertRepository(repositoryUrl, repository);
+              upsertRepository(repositoryUrl, repositoryName, repository);
               closeModal();
             }}
           />

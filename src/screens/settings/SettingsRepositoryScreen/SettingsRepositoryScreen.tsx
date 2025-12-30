@@ -46,7 +46,7 @@ const SettingsBrowseScreen = ({
   } = useBoolean();
 
   const upsertRepository = useCallback(
-    (repositoryUrl: string, repository?: Repository) => {
+    (repositoryUrl: string, name?: string, repository?: Repository) => {
       if (
         !new RegExp(/https?:\/\/(.*)plugins\.min\.json/).test(repositoryUrl)
       ) {
@@ -54,13 +54,13 @@ const SettingsBrowseScreen = ({
         return;
       }
 
-      if (isRepoUrlDuplicated(repositoryUrl)) {
+      if (!repository && isRepoUrlDuplicated(repositoryUrl)) {
         showToast('A respository with this url already exists!');
       } else {
         if (repository) {
-          updateRepository(repository.id, repositoryUrl);
+          updateRepository(repository.id, repositoryUrl, name);
         } else {
-          createRepository(repositoryUrl);
+          createRepository(repositoryUrl, name);
         }
         getRepositories();
         refreshPlugins();

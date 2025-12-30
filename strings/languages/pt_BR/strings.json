@@ -480,7 +480,9 @@
       "useChapterDrawerSwipeNavigation": "Swipe to open drawer",
       "verticalSeekbar": "Vertical seekbar",
       "keepScreenOn": "Keep screen on",
-      "volumeButtonsScroll": "Volume button scrolling"
+      "volumeButtonsScroll": "Volume button scrolling",
+      "autoTranslate": "Tradução Automática",
+      "translationLanguage": "Idioma de Tradução"
     },
     "drawer": {
       "scrollToBottom": "Rolar para o final",

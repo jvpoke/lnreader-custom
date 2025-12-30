@@ -17,7 +17,7 @@ import DeleteRepositoryModal from './DeleteRepositoryModal';
 interface RepositoryCardProps {
   repository: Repository;
   refetchRepositories: () => void;
-  upsertRepository: (repositoryUrl: string, repository?: Repository) => void;
+  upsertRepository: (repositoryUrl: string, name?: string, repository?: Repository) => void;
 }
 
 const RepositoryCard: FC<RepositoryCardProps> = ({
@@ -59,9 +59,10 @@ const RepositoryCard: FC<RepositoryCardProps> = ({
           style={[styles.name, { color: theme.onSurface }]}
           onPress={showRepositoryModal}
         >
-          {`${repository.url.split('/')?.[3]}/${
-            repository.url.split('/')?.[4]
-          }`}
+          {repository.name ||
+            `${repository.url.split('/')?.[3]}/${
+              repository.url.split('/')?.[4]
+            }`}
         </Text>
       </View>
       <View style={styles.buttonsCtn}>
